@@ -1,120 +1,101 @@
-# Trabalho de Computação Gráfica - C/C++ + GLUT
+# Comp_graf — Trabalho de Computação Gráfica (C/C++ + GLUT)
 
-## 📚 Sobre este Projeto
+Projetos acadêmicos de computação gráfica desenvolvidos em **C/C++** com a biblioteca
+**GLUT 3.7** (OpenGL) para Windows, usando **Code::Blocks 20.03 + MinGW**.
 
-Projetos acadêmicos de computação gráfica desenvolvidos em **C/C++** utilizando a biblioteca **GLUT 3.7** para OpenGL na plataforma Windows. O desenvolvimento foi realizado no ambiente integrado **Code::Blocks 20.03 com GCC MinGW**.
+> Projeto iniciado em maio/2020 como trabalho universitário; retomado e reestruturado
+> em dezembro/2026. Linha do tempo completa em [docs/HISTORIA.md](docs/HISTORIA.md).
 
-> ⚠️ **Importante:** GLUT é uma biblioteca descontinuada pela Khronos Group, mas ainda amplamente utilizada em contextos educacionais e projetos simples onde OpenGL puro parece excessivo.
-
----
-
-## 📁 Estrutura de Diretórios
+## Estrutura
 
 ```
 Comp_graf/
-├── glu/                      # Biblioteca GLUT (⚠️ NUNCA MODIFICAR)
-│   ├── include/GL/glut.h    # Headers do GLUT
-│   ├── lib/glut32.lib       # Library para linking
-│   └── bin/glut32.dll       # DLL necessária para execução no Windows
-├── Arquivos do Professor/   # Material de referência (⚠️ LEITURA SÓ)
-│   ├── glu-20180915T191907Z-001/  # Backup histórico do GLUT
-│   └── snowman/             # Demos acadêmicas fornecidas
-├── Testes/                   # ⚙️ Projetos ativos para experimentação
-│   ├── Snowman/            # Projeto 3D: Homem de Neve
-│   └── teste/              # Lista encadeada + obstáculos
-├── Tai_essa_porra/          # Material fornecido pelo professor (⚠️ LEITURA SÓ)
-└── Passo a passo - *.zip    # Backups históricos (não modificar)
+├── projects/                  # Projetos Code::Blocks (código vivo)
+│   ├── Snowman/               # Homo de neve 3D com câmera livre
+│   └── teste/                 # Mapa com colisões, texturas e minimapa
+├── third_party/glut/          # GLUT 3.7 para Windows (NÃO modificar)
+│   ├── include/GL/glut.h
+│   ├── lib/glut32.lib
+│   └── bin/glut32.dll         # Copiar ao lado do .exe para executar
+├── references/                # Material do professor (somente leitura)
+│   ├── CG_Aula_*.pdf          # Slides da disciplina
+│   ├── glu-20180915T191907Z-001/  # Backup histórico do GLUT (2018) + zip original
+│   └── snowman/               # Demo de referência do professor
+├── docs/
+│   ├── tutoriais/             # Tutoriais gravados (zips com páginas .mht)
+│   ├── media/                 # Screenshots de 2020
+│   └── HISTORIA.md            # Linha do tempo e estado dos branches
+├── archive/                   # Snapshot de código de 2020 (histórico)
+├── AGENTS.md                  # Instruções para assistentes de IA
+└── LICENSE                    # MIT (código do aluno; ver "Licença" abaixo)
 ```
 
----
+## Projetos
 
-## 🛠️ Configuração Inicial
+### projects/Snowman — Homo de neve 3D
+Modelo 3D renderizado com GLUT e câmera em primeira pessoa.
+O `.cbp` compila `mainSnowman.cpp`.
 
-### 1. Pré-requisitos
+| Tecla | Ação |
+|-------|------|
+| `Q` / `E` | Girar a câmera (esquerda/direita) |
+| `W` / `S` | Andar para frente / trás |
+| `A` / `D` | Deslocar lateralmente |
+| `T` / `G` | Subir / descer |
 
-- [Code::Blocks 20.03](https://www.fosshub.com/Code-Blocks.html) instalado no Windows
-- GCC MinGW incluido no instalador do Code::Blocks
-- Pasta `glu/` intacta (não alterar arquivos aqui!)
+### projects/teste — Mapa, colisões e minimapa
+Cena com mapa texturizado (`tijolos.bmp`), detecção de colisão (eixos X, Y e Z),
+minimapa em janela secundária e presets de câmera.
+O `.cbp` compila `main.cpp`.
 
-### 2. Importando em Code::Blocks
+| Tecla | Ação |
+|-------|------|
+| `Q` / `E` | Girar a câmera |
+| `W` / `S` | Frente / trás |
+| `H` / `B` | Olhar para cima / baixo |
+| `Espaço` / `F` | Subir / descer |
+| `I` / `O` / `P` | Início do mapa / fim do mapa / ponto aleatório |
+| `K` | Resetar posição |
 
-1. Abra o Code::Blocks → File → Open Project
-2. Navegue até `Testes/Snowman/Snowman.cbp` ou `Testes/teste/teste.cbp`
-3. Clique em "Open" e aguarde a importação
+`lista.c`/`lista.h` são um experimento legado de lista encadeada (não compilado pelo
+`.cbp`; o struct foi incorporado ao `main.cpp`) — mantidos como registro.
 
-### 3. Build & Execução
+### Branch `develop`
+Versão alternativa com o projeto "boneco" (personagem com movimento de corrida) e música
+de abertura (`song.mp3`/`song.wav`, via `windows.h`). Ainda **não mesclada** ao `master`.
 
-- **F10:** Compilar e executar (Build → Run)
-- **F9:** Apenas compilar sem executar
-- ⚠️ Se receber erro de linking, verifique se `glu/bin/glut32.dll` está na mesma pasta do `.exe`
+## Como compilar e executar (Windows)
 
----
+1. Instale o [Code::Blocks 20.03](https://www.fosshub.com/Code-Blocks.html) (inclui MinGW).
+2. Abra o `.cbp` do projeto em `projects/` (File → Open Project).
+3. **Copie `third_party/glut/bin/glut32.dll` para a pasta do executável**
+   (`projects/<proj>/bin/Debug/`) ou adicione `third_party/glut/bin` ao PATH —
+   sem isso o Windows exibe "glut32.dll não foi encontrado".
+4. Build & Run (Ctrl+F9 compila, Ctrl+F10 compila e executa).
 
-## 🧪 Projetos Disponíveis
+Os `.cbp` usam caminhos **relativos** (`../../third_party/glut/...`): o repositório pode
+ser clonado em qualquer pasta.
 
-### Projeto: Snowman (Homem de Neve 3D)
-
-Implementação de modelo 3D rotativo com controles de câmera e movimentação WASD.
-
-- `main.cpp` - Implementação principal
-- `mainSnowman.cpp` - Código adicional do modelo
-- `Snowman.cbp` - Arquivo de projeto Code::Blocks
-
-### Projeto: teste (Lista Encadeada + Obstáculos)
-
-Estrutura de dados lista encadeada integrada a uma cena OpenGL simples.
-
-- `main.cpp` - Implementação principal
-- `lista.c` / `lista.h` - Estrutura da lista
-- `teste.cbp` - Arquivo de projeto
-- Texturas: `tijolos.bmp`, `tijolos2.jpg`
-
----
-
-## 📝 Convênções de Codificação
-
-- **Indentação:** 4 espaços (padrão Code::Blocks)
-- **Campos:** camelCase para variáveis, PascalCase para classes
-- **Portabilidade GLUT:** `#ifdef __APPLE__` quando necessário
-- **Includes:** Proteção contra múltiplos includes via `#ifndef`
-
----
-
-## 🧹 Limpeza Regular
-
-### Remover arquivos binários antes de commit:
+### Verificação de compilação fora do Windows (opcional)
 
 ```bash
-# Arquivos que podem ser removidos
-bin/Debug/*      # Executáveis compilados
-*.o              # Objetos intermediários
-obj/             # Pastas de objeto
-*.depend         # Metadados de build (a menos que .cbp mudou)
-*.layout         # Metadados de layout (a menos que .cbp mudou)
-
-# NUNCA remover
-glu/bin/glut32.dll    # DLL necessária para execução
-Passo a passo - *.zip  # Backups históricos
+sudo apt install gcc-mingw-w64-x86-64   # ou equivalente na sua distro
+x86_64-w64-mingw32-gcc projects/teste/main.cpp \
+  -Ithird_party/glut/include -Lthird_party/glut/lib \
+  -lglut32 -lopengl32 -lglu32 -lwinmm -lgdi32 -o teste.exe
 ```
 
-### Arquivos gerados automaticamente pelo GitIGNORE:
-- Verifique `.gitignore` para lista completa de arquivos não versionados
+## Notas
 
----
+- **GLUT** foi descontinuado pela Khronos, mas a GLUT 3.7 (Windows) ainda é usada em
+  ensino. Para projetos novos, considere GLFW ou SDL2 + GLEW.
+- Este repositório **não usa** gerenciadores de build/versão de pacotes (CMake, Make,
+  asdf etc.): o build é 100% via arquivos `.cbp` do Code::Blocks.
+- Os arquivos de código têm encoding Windows-1252/latin-1 (comentários acentuados podem
+  aparecer corrompidos em editores UTF-8 — é cosmético). Preserve o encoding ao editar.
 
-## 📦 Sobre GLUT
+## Licença
 
-GLUT (OpenGL Utility Toolkit) é uma biblioteca antiga para facilitar acesso ao OpenGL. Embora descontinuada, ainda funciona em Windows com esta DLL específica.
-
-**Nota importante:** Em Linux/macOS modernos, use GLFW ou SDL2 para novos projetos. Este projeto mantém GLUT por requisitos acadêmicos.
-
----
-
-## 📜 Licença & Uso Educativo
-
-Este material é protegido por direitos autorais da instituição educativa original. Pode ser redistribuído para fins educacionais com atribuição adequada à instituição e preservação dos avisos de copyright do GLUT.
-
----
-
-*Desenvolvido para a disciplina de Computação Gráfica*  
-*Última atualização: Dezembro 2026 (projeto iniciado ~2020)*
+O código desenvolvido pelo aluno está sob [MIT](LICENSE). O material em `references/`
+pertence ao professor/instituição e é mantido apenas como referência educacional, sem
+licença de redistribuição.
