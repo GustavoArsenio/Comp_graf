@@ -352,7 +352,7 @@ void Inicializa (void)
 	// Inicializa as vari�veis usadas para alterar a posi��o do
 	// observador virtual
 
-    idTextura = LoadTexture("C:\\Users\\gustavo.silva.DESKTOP-62LR2B8\\Desktop\\teste\\tijolos.bmp",128,128);
+    idTextura = LoadTexture("tijolos.bmp",128,128);
 
   	glBindTexture(GL_TEXTURE_2D, idTextura);
 
@@ -623,7 +623,7 @@ static void idle(void)
 	// Inicializa as vari�veis usadas para alterar a posi��o do
 	// observador virtual
 
-    idTextura = LoadTexture("D:\\projetos_git\\Comp_graf\\Testes\\teste\\tijolos.bmp",128,128);
+    idTextura = LoadTexture("tijolos.bmp",128,128);
 
   	glBindTexture(GL_TEXTURE_2D, idTextura);
 
