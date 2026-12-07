@@ -1,0 +1,22 @@
+# Artefatos de build (Code::Blocks / MinGW)
+obj/
+bin/
+*.o
+*.obj
+*.exe
+*.a
+*.lib
+*.so
+*.dylib
+
+# Metadados de build/layout do Code::Blocks
+.depend
+.layout
+
+# Temporários e de sistema
+*.tmp
+*~
+~*
+.DS_Store
+Thumbs.db
+desktop.ini
