@@ -1,0 +1,19 @@
+CC = gcc
+CFLAGS = -I../third_party/glut/include
+LDFLAGS = -L../third_party/glut/lib -lglut32 -lopengl32 -lglu32 -lwinmm -lgdi32
+
+SRC = main_refatorado_final.c collision_map.c janela_render.c mapa.c lista.c 
+OBJ = $(SRC:.c=.o)
+
+all: teste.exe
+
+teste.exe: $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	rm -f *.exe *.o
+
+.PHONY: all clean

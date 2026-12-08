@@ -1,0 +1,50 @@
+// Mouse Configs
+//minimap Configs
+//---------------- Estruturas para colisão ----------------//
+//---------------- Metodos para monipulação das estruturas de colisão ----------------//
+// -------------------------- FIM BLOCO DE ESTUTURAS PARA COLISAO --------------------------//
+/////////////////////////////////////
+//                                 //
+//              MAPA               //
+//                                 //
+/////////////////////////////////////
+// Definição para tamanho de cada bloco no mapa
+// angle of rotation for the camera direction
+// actual vector representing the camera's direction
+// XZ position of the camera
+/////////////////////////////////////
+//                                 //
+//            TEXTURA              //
+//                                 //
+/////////////////////////////////////
+// GHS FUNC
+// GHS FUNC
+// GHS FUNC adptaçao
+//-------------------------- VISUALIZAR BLOCOS PARA COLISAO --------------------------//
+/////////////////////////////////////
+//                                 //
+//            TECLADO              //
+//                                 //
+/////////////////////////////////////
+//      //Posições
+/////////////////////////////////////
+//                                 //
+//             MOUSE               //
+//                                 //
+/////////////////////////////////////
+//void mouseButton(int button, int state, int x, int y) {
+//
+//	if (button == GLUT_LEFT_BUTTON) {
+//
+//		if (state == GLUT_UP) {
+//			angle += deltaAngle;
+//			xOrigin = -1;
+//			yOrigin = -1;
+//			angle2 += deltaAngle2;
+//		}
+//		else {
+//			xOrigin = x;
+//			yOrigin = y;
+//		}
+//	}
+//}

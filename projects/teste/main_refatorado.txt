@@ -1,0 +1,18 @@
+/*
+ * LABIRINTO GLUT 3.7 - Versão Refatorada v2.0+
+ */
+
+// --- Configurações Globais ---
+static int slices = 16;
+static int stacks = 16;
+GLuint idTextura;
+
+// Mouse/Configuração
+float deltaAngle = 0.0f;
+float deltaMove = 0;
+int xOrigin = -1, yOrigin = -1;
+float angle2 = 0.0f;
+
+// Variáveis de janela
+static int h, w;
+

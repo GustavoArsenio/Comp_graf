@@ -1,0 +1,15 @@
+/*
+ * Estrutura refatorada para sistema de colisão - corrigindo vazamentos e melhorando design
+ */
+
+// Declaração da lista global de colisões (usar ponteiro apontando para topo)
+struct topoLista* obterListaColisoes(void);
+
+// Função para adicionar obstáculo estático
+void addObstaculoEstatico(float x, float y, float z, struct topoLista* lista);
+
+// Função principal de verificação de colisão com correção de memória
+int verificarPontoSeguro(float x, float y, float z, 
+                         struct LISTA** lista_obstaculos_ativas,
+                         float size_column);
+

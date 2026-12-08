@@ -1,0 +1,25 @@
+# Build artifacts (NUNCA commitar)
+*.exe
+*.o
+.depend
+.layout
+
+# DLLs para Windows (necessárias em runtime, mas não no repo)
+glut32.dll
+*.dll
+
+# Backups e temporários
+*.backup
+*.tmp
+*.swp*
+*.bak
+*.orig
+
+# Logs de execução
+log.txt
+output.txt
+
+# Folders geradas pela IDE
+obj/
+bin/
+__pycache__/

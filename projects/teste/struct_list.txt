@@ -1,0 +1,30 @@
+
+ int h,w;
+
+
+//---------------- Estruturas para colisão ----------------//
+struct LISTA{
+	struct LISTA *anterior;
+	float x,y,z;
+	struct LISTA *proximo;
+};
+
+struct topoLista{
+	struct LISTA *inicio;
+};
+
+struct topoLista * topo_lista;
+
+//---------------- Metodos para monipulação das estruturas de colisão ----------------//
+int isIn(float x,float y, float z,struct LISTA *cubo,float size_column){
+    /*
+        isIn é uma função que valida se o x,y informado está dentro do cubo
+    */
+
+
+    int isInX=0,isInY=0,isInZ=0;
+    // Definir em X
+    isInX = (cubo->x+3+size_column/2 >= x && x >= cubo->x-(3+size_column/2));
+
+    // Definir em Y
+--
