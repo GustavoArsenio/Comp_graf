@@ -1,4 +1,3 @@
-//http://www.lighthouse3d.com/tutorials/glut-tutorial/keyboard-example-moving-around-the-world/
 
 
 
@@ -15,7 +14,7 @@
  * number of geometry stacks and slices can be adjusted
  * using the + and - keys.
  */
-#include <windows.h>
+#include "/tmp/gl-expl/windows.h"
 #include <math.h>
 #include <time.h>
 
@@ -137,7 +136,7 @@ struct LISTA *alocar(int tamanho){
 	/*
 		Retorna o espaÃ§o de memÃ³ria do tamanho da struct "LISTA", basta passar como tamanho = 1;
 	*/
-	return ( (struct LISTA *) malloc(sizeof(struct LISTA) * tamanho) );
+	return ( (struct LISTA *) malloc(sizeof(struct LISTA) * tamanho) );;
 };
 int comparar(struct LISTA *lista_original,struct LISTA *lista_de_parametros){
     /*
@@ -207,10 +206,9 @@ struct LISTA *desempilha(struct topoLista *varTopo){
 struct topoLista *initTopo(struct topoLista *p){
 	// Retorna o espaÃ§o de memÃ³ria da struct "topoLista"
 	p = (struct topoLista *) malloc(sizeof(struct topoLista));
-	p->inicio = NULL;
+	if ( p == NULL ) return NULL;
 	return p;
 };
-void finalizarLista(struct LISTA *lista){
 	// Libera a memÃ³ria de todos os itens na pilha
 	if (lista->proximo != NULL && lista != NULL)
 	{
@@ -306,11 +304,8 @@ GLuint LoadTexture(const char * filename, int width, int height) {
 	file = fopen( filename, "rb" );
 	if ( file == NULL ) return 0;
 	data = (unsigned char *)malloc( width * height * 3 );
-	//int size = fseek(file,);
-	fread( data, width * height * 3, 1, file );
-	fclose( file );
-
-	for(int i = 0; i < width * height ; ++i) {
+	if ( data == NULL ) { fprintf(stderr, "Falha ao alocar textura\n"); return 0; }
+	// Verificação após malloc
 		int index = i*3;
 		unsigned char B,R;
 		B = data[index];

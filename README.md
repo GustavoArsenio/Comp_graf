@@ -8,7 +8,7 @@ Projetos acadêmicos de computação gráfica desenvolvidos em **C/C++** com a b
 
 ## Estrutura
 
-```
+```text
 Comp_graf/
 ├── projects/                  # Projetos Code::Blocks (código vivo)
 │   ├── Snowman/               # Homo de neve 3D com câmera livre
@@ -33,23 +33,25 @@ Comp_graf/
 ## Projetos
 
 ### projects/Snowman — Homo de neve 3D
+
 Modelo 3D renderizado com GLUT e câmera em primeira pessoa.
 O `.cbp` compila `mainSnowman.cpp`.
 
 | Tecla | Ação |
-|-------|------|
+| ------- | ------ |
 | `Q` / `E` | Girar a câmera (esquerda/direita) |
 | `W` / `S` | Andar para frente / trás |
 | `A` / `D` | Deslocar lateralmente |
 | `T` / `G` | Subir / descer |
 
 ### projects/teste — Mapa, colisões e minimapa
+
 Cena com mapa texturizado (`tijolos.bmp`), detecção de colisão (eixos X, Y e Z),
 minimapa em janela secundária e presets de câmera.
 O `.cbp` compila `main.cpp`.
 
 | Tecla | Ação |
-|-------|------|
+| ------- | ------ |
 | `Q` / `E` | Girar a câmera |
 | `W` / `S` | Frente / trás |
 | `H` / `B` | Olhar para cima / baixo |
@@ -61,6 +63,7 @@ O `.cbp` compila `main.cpp`.
 `.cbp`; o struct foi incorporado ao `main.cpp`) — mantidos como registro.
 
 ### Branch `develop`
+
 Versão alternativa com o projeto "boneco" (personagem com movimento de corrida) e música
 de abertura (`song.mp3`/`song.wav`, via `windows.h`). Ainda **não mesclada** ao `master`.
 

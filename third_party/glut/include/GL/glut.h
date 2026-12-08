@@ -1,4 +1,4 @@
-#include <windows.h>
+#include <stdio.h>
 #ifndef __glut_h__
 #define __glut_h__
 

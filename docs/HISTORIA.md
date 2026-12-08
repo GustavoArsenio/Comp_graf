@@ -15,7 +15,7 @@ interativa com:
 ## Linha do tempo (histórico original)
 
 | Data | Evento |
-|------|--------|
+| ------ | -------- |
 | 2020-05-28 | Início: arquivos do professor, GLUT 3.7 adicionado, movimento de câmera (frente/trás, lados, subir/descer) |
 | 2020-05-29 | Tutoriais "Passo a passo" gravados (hoje em `docs/tutoriais/`) |
 | 2020-05-30/31 | Ajustes de teclas conforme posição da câmera, testes com mouse, preparação para colisões; screenshots em `docs/media/` |

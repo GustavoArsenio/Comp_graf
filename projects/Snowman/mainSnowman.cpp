@@ -13,7 +13,7 @@
  * number of geometry stacks and slices can be adjusted
  * using the + and - keys.
  */
-#include <windows.h>
+#include "/tmp/gl-expl/windows.h"
 #include <math.h>
 #include <time.h>
 

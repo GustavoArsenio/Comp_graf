@@ -98,6 +98,8 @@ struct LISTA *desempilha(struct topoLista *varTopo){
 struct topoLista *initTopo(struct topoLista *p){
 	// Retorna o espaço de memória da struct "topoLista"
 	p = (struct topoLista *) malloc(sizeof(struct topoLista));
+if ( p == NULL ) { fprintf(stderr, "malloc falhou\n"); return NULL; }
+
 	p->inicio = NULL;
 	return p;
 };
@@ -176,6 +178,8 @@ struct topoLista_CHAR *initTopo_CHAR(struct topoLista_CHAR *p){
 		Ao receber ponteiro de topo, o mesmo retorna a struct "topoLista_CHAR" no topo
 	*/
 	p = (struct topoLista_CHAR *) malloc(sizeof(struct topoLista_CHAR));
+if ( p == NULL ) { fprintf(stderr, "malloc falhou\n"); return NULL; }
+
 	p->inicio = NULL;
 	return p;
 };
