@@ -64,8 +64,9 @@ O `.cbp` compila `main.cpp`.
 
 ### Branch `develop`
 
-Versão alternativa com o projeto "boneco" (personagem com movimento de corrida) e música
-de abertura (`song.mp3`/`song.wav`, via `windows.h`). Ainda **não mesclada** ao `master`.
+Branch de desenvolvimento atualizada em dezembro/2026. O GitHub usa `master` como branch
+padrão; commits apenas em `develop` não contam para o gráfico de contribuições até serem
+incluídos em `master` (ou `develop` ser definida como padrão).
 
 ## Como compilar e executar (Windows)
 

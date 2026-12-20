@@ -34,13 +34,13 @@ No framework. For each change, run the project manually and verify: window opens
 ## Commit & Pull Request Guidelines
 
 - History uses short, imperative Portuguese messages (e.g. "Adicionando texturas"). Keep this style; one logical change per commit.
-- Work on feature branches off `master` and merge via PR into `develop`/`master`.
+- The repository's default branch is `master`; `develop` may be updated independently when the task requests it.
 - Never commit `obj/`, `bin/`, `.depend` or `.layout` (see `.gitignore`).
 - PRs should state which project folder changed, what was visually verified, and include a screenshot of the rendered scene when graphics change.
 
 ## Agent-Specific Instructions
 
 - Avoid touching `third_party/glut/`, `references/`, `docs/tutoriais/` or `archive/`.
-- Do not rewrite published git history or force-push without explicit user approval.
-- The `develop` branch holds an unmerged "boneco + música" version — ask the user before merging or deleting it.
+- Do not rewrite published git history or force-push unless the user explicitly authorizes it. A direct instruction to replace a branch authorizes that branch update.
+- Do not assume `develop` contains the historical "boneco + música" version; inspect the current remote branch before describing or changing it.
 - No profanity in folder names, commit messages or comments (the old `Tai_essa_porra/` was renamed to `archive/`).
