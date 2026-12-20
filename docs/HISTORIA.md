@@ -30,9 +30,11 @@ interativa com:
 
 - **`master`** — versão mais completa do mapa: colisões XYZ, minimapa, texturas,
   presets de câmera (`I`/`O`/`P`/`K`).
-- **`origin/develop`** — 3 commits além do master antigo: troca pelo projeto "boneco"
-  com movimento de corrida + música (`song.mp3`/`song.wav`). **Decisão pendente:**
-  mesclar ao master ou arquivar.
+- **`origin/master`** — branch padrão do GitHub, confirmada em 2026-12-08.
+- **`origin/develop`** — atualizada em 2026-12-08 para a versão retomada do projeto.
+  A versão antiga do "boneco + música" foi substituída nessa atualização.
+- Commits feitos apenas em `develop` não aparecem no gráfico de contribuições do GitHub
+  enquanto essa branch não for a padrão ou os commits não chegarem à branch padrão.
 
 ## O que mudou na limpeza de 2026-12
 
@@ -55,5 +57,5 @@ interativa com:
   em editores UTF-8 — cosmético, não afeta compilação).
 - `lista.c`/`lista.h` não são compilados pelo `.cbp`; o struct `LISTA` vive no
   `main.cpp`. Mantidos como registro do experimento original.
-- A música (branch `develop`) usa `PlaySound` de `windows.h` — não portável.
+- O snapshot histórico pode conter código de música com `PlaySound` de `windows.h` — não portável.
 - `glut32.dll` precisa estar ao lado do `.exe` (ou no PATH) para executar no Windows.
