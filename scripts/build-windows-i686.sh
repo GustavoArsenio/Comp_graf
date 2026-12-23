@@ -29,12 +29,15 @@ case "$output_path" in
 esac
 
 readonly CXX="${CXX:-i686-w64-mingw32-g++}"
-readonly OBJDUMP="${OBJDUMP:-i686-w64-mingw32-objdump}"
+OBJDUMP="${OBJDUMP:-i686-w64-mingw32-objdump}"
 readonly GLUT_DIR="${REPO_ROOT}/third_party/glut"
 readonly GLUT_DLL="${GLUT_DIR}/bin/glut32.dll"
 readonly GLUT_LIB="${GLUT_DIR}/lib/glut32.lib"
 
 command -v "$CXX" >/dev/null 2>&1 || { printf 'Compilador ausente: %s\n' "$CXX" >&2; exit 127; }
+if ! command -v "$OBJDUMP" >/dev/null 2>&1 && [[ -x /mingw32/i686-w64-mingw32/bin/objdump.exe ]]; then
+    OBJDUMP=/mingw32/i686-w64-mingw32/bin/objdump.exe
+fi
 command -v "$OBJDUMP" >/dev/null 2>&1 || { printf 'objdump ausente: %s\n' "$OBJDUMP" >&2; exit 127; }
 [[ -r "$GLUT_DLL" && -r "$GLUT_LIB" ]] || { printf 'Arquivos GLUT necessários não estão legíveis.\n' >&2; exit 1; }
 mkdir -p -- "$(dirname -- "$output_path")"
