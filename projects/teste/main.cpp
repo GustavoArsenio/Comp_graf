@@ -14,7 +14,6 @@
  * number of geometry stacks and slices can be adjusted
  * using the + and - keys.
  */
-#include "/tmp/gl-expl/windows.h"
 #include <math.h>
 #include <time.h>
 
@@ -209,14 +208,17 @@ struct topoLista *initTopo(struct topoLista *p){
 	if ( p == NULL ) return NULL;
 	return p;
 };
-	// Libera a memÃ³ria de todos os itens na pilha
-	if (lista->proximo != NULL && lista != NULL)
-	{
-		finalizarLista(lista->proximo);
-		free(lista);
+void finalizarLista(struct topoLista *lista) {
+	// Libera todos os nÃ³s e o cabeÃ§alho da lista.
+	if (lista == NULL) return;
+	struct LISTA *item = lista->inicio;
+	while (item != NULL) {
+		struct LISTA *proximo = item->proximo;
+		free(item);
+		item = proximo;
 	}
-};
-
+	free(lista);
+}
 // -------------------------- FIM BLOCO DE ESTUTURAS PARA COLISAO --------------------------//
 
 
@@ -303,9 +305,24 @@ GLuint LoadTexture(const char * filename, int width, int height) {
 	FILE * file;
 	file = fopen( filename, "rb" );
 	if ( file == NULL ) return 0;
+
 	data = (unsigned char *)malloc( width * height * 3 );
-	if ( data == NULL ) { fprintf(stderr, "Falha ao alocar textura\n"); return 0; }
-	// Verificação após malloc
+	if ( data == NULL ) {
+		fprintf(stderr, "Falha ao alocar textura\n");
+		fclose(file);
+		return 0;
+	}
+
+	size_t read = fread(data, 1, width * height * 3, file);
+	if (read != (size_t)(width * height * 3)) {
+		fprintf(stderr, "Falha ao ler textura\n");
+		free(data);
+		fclose(file);
+		return 0;
+	}
+	fclose(file);
+
+	for (int i = 0; i < width * height; i++) {
 		int index = i*3;
 		unsigned char B,R;
 		B = data[index];

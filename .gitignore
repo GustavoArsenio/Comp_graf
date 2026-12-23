@@ -20,3 +20,6 @@ bin/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Windows i686 build artifacts
+/build/windows-i686/
