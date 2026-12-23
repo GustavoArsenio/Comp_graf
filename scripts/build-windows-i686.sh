@@ -46,6 +46,7 @@ printf 'Compilando %s -> %s para Windows i686\n' "$source_path" "$output_path"
 
 "$CXX" \
     -Wall -Wextra \
+    -D_STDCALL_SUPPORTED \
     -I "${GLUT_DIR}/include" \
     "$source_path" \
     -L "${GLUT_DIR}/lib" \
