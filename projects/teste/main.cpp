@@ -16,6 +16,7 @@
  */
 #include <math.h>
 #include <time.h>
+#include "bmp24.hpp"
 
 #ifdef __APPLE__
 #include <GLUT/glut.h>
@@ -27,6 +28,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stddef.h>
+#include <new>
 
 static int slices = 16;
 static int stacks = 16;
@@ -296,58 +298,71 @@ float lx=0.64f,lz=-0.76f,ly=0.0f;
 //            TEXTURA              //
 //                                 //
 /////////////////////////////////////
-// GHS FUNC
 GLuint LoadTexture(const char * filename, int width, int height) {
 
 	GLuint texture;
-	unsigned char * data;
-
-	FILE * file;
-	file = fopen( filename, "rb" );
-	if ( file == NULL ) return 0;
-
-	data = (unsigned char *)malloc( width * height * 3 );
-	if ( data == NULL ) {
-		fprintf(stderr, "Falha ao alocar textura\n");
-		fclose(file);
+	FILE * file = fopen( filename, "rb" );
+	if ( file == NULL ) {
+		fprintf(stderr, "Falha ao abrir arquivo de textura: %s\n", filename);
 		return 0;
 	}
 
-	size_t read = fread(data, 1, width * height * 3, file);
-	if (read != (size_t)(width * height * 3)) {
-		fprintf(stderr, "Falha ao ler textura\n");
-		free(data);
+	if (fseek(file, 0, SEEK_END) != 0) {
 		fclose(file);
+		fprintf(stderr, "Falha ao medir arquivo de textura\n");
 		return 0;
 	}
+	const long fileSize = ftell(file);
+	if (fileSize < 54 || fileSize > 128L * 1024L * 1024L ||
+		fseek(file, 0, SEEK_SET) != 0) {
+		fclose(file);
+		fprintf(stderr, "Tamanho inválido para arquivo de textura\n");
+		return 0;
+	}
+
+	std::vector<std::uint8_t> buffer;
+	try {
+		buffer.resize(static_cast<size_t>(fileSize));
+	} catch (const std::bad_alloc &) {
+		fclose(file);
+		fprintf(stderr, "Falha ao alocar arquivo de textura\n");
+		return 0;
+	}
+	const size_t bytesRead = fread(buffer.data(), 1, buffer.size(), file);
 	fclose(file);
 
-	for (int i = 0; i < width * height; i++) {
-		int index = i*3;
-		unsigned char B,R;
-		B = data[index];
-		R = data[index+2];
-
-		data[index] = R;
-		data[index+2] = B;
+	if (bytesRead != buffer.size()) {
+		fprintf(stderr, "Falha ao ler arquivo de textura\n");
+		return 0;
 	}
 
+	// Decode BMP using pure C++ decoder
+	auto decodeResult = bmp24::decode(buffer.data(), buffer.size());
+	if (!decodeResult.ok) {
+		fprintf(stderr, "Erro ao decodificar BMP: %s\n", decodeResult.error.c_str());
+		return 0;
+	}
+
+	// Verify dimensions match expected
+	if (decodeResult.width != width || decodeResult.height != height) {
+		fprintf(stderr, "Dimensões não conferem: esperado %dx%d, obtido %dx%d\n",
+			width, height, decodeResult.width, decodeResult.height);
+		return 0;
+	}
+
+	// Send valid RGB data to OpenGL
 	glGenTextures( 1, &texture );
 	glBindTexture( GL_TEXTURE_2D, texture );
 	glTexEnvf( GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE,GL_MODULATE );
 	glTexParameterf( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST );
-
-
 	glTexParameterf( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,GL_LINEAR );
 	glTexParameterf( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S,GL_REPEAT );
 	glTexParameterf( GL_TEXTURE_2D, GL_TEXTURE_WRAP_T,GL_REPEAT );
-	gluBuild2DMipmaps( GL_TEXTURE_2D, 3, width, height,GL_RGB, GL_UNSIGNED_BYTE, data );
-	free( data );
+
+	gluBuild2DMipmaps( GL_TEXTURE_2D, 3, width, height, GL_RGB, GL_UNSIGNED_BYTE, &decodeResult.rgb[0] );
 
 	return texture;
 }
-
-// GHS FUNC
 
 
 

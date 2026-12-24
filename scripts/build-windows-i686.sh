@@ -72,3 +72,39 @@ validate_format "$output_path" pei-i386 "executável"
 validate_format "$(dirname -- "$output_path")/glut32.dll" pei-i386 "GLUT DLL"
 validate_format "$GLUT_LIB" pe-i386 "GLUT import library"
 printf 'Build e arquitetura concluídos: %s\n' "$output_path"
+
+# Build BMP24 test (pure C++, no OpenGL)
+if [[ "${1:-}" == "projects/teste/main.cpp" ]]; then
+    printf '\n=== Building BMP24 decoder test ===\n'
+    readonly TEST_SOURCE="${REPO_ROOT}/tests/bmp24_test.cpp"
+    readonly TEST_OUTPUT="${REPO_ROOT}/build/windows-i686/bmp24_test.exe"
+
+    if [[ -f "$TEST_SOURCE" ]]; then
+        mkdir -p -- "$(dirname -- "$TEST_OUTPUT")"
+        printf 'Compilando teste BMP24: %s\n' "$TEST_SOURCE"
+
+        "$CXX" \
+            -std=c++11 \
+            -Wall -Wextra \
+            -I "${REPO_ROOT}/projects/teste" \
+            "$TEST_SOURCE" \
+            -o "$TEST_OUTPUT"
+
+        printf 'Teste BMP24 compilado com o toolchain i686: %s\n' "$TEST_OUTPUT"
+
+        # Run the test
+        printf '\n=== Executando teste BMP24 ===\n'
+        cd "${REPO_ROOT}" && "$TEST_OUTPUT"
+        TEST_EXIT=$?
+
+        if [[ $TEST_EXIT -eq 0 ]]; then
+            printf 'Teste BMP24: PASS\n'
+        else
+            printf 'Teste BMP24: FAIL (exit code %d)\n' "$TEST_EXIT" >&2
+            exit $TEST_EXIT
+        fi
+    else
+        printf 'Arquivo de teste BMP24 obrigatório não encontrado: %s\n' "$TEST_SOURCE" >&2
+        exit 1
+    fi
+fi

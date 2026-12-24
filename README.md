@@ -114,5 +114,11 @@ bash scripts/build-windows-i686.sh projects/Snowman/mainSnowman.cpp build/window
 O workflow GitHub Actions (.github/workflows/windows-i686.yml) compila ambos os projetos
 usando MSYS2 MINGW32 e valida que os binários são PE32/i386.
 
+Ao compilar `projects/teste/main.cpp`, o mesmo script compila e executa
+`tests/bmp24_test.cpp` sem janela gráfica. A suíte testa o decodificador usado pelo
+loader do mapa, incluindo conversão de pixels, orientação das linhas e rejeição de
+arquivos inválidos.
+
 **Nota**: O build CI prova apenas compilação/link e arquitetura, não runtime GUI ou
-correção visual de texturas.
+correção visual de texturas. A suíte BMP valida bytes e formato; a aparência da
+textura em OpenGL continua não verificada.
