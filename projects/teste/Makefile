@@ -1,29 +1,19 @@
-# Makefile para Labirinto GLUT 3.7 - Versão Refatorada v2.0+
+# Makefile for Labirinto GLUT 3.7 - i686 Windows target
 
-CC = gcc
-CFLAGS = -Wall -Wextra -std=c99
-LDFLAGS = -lglut32 -lopengl32 -lglu32 -lwinmm -lgdi32
+REPO_ROOT := $(abspath ../..)
+BUILD_DIR := $(REPO_ROOT)/build/windows-i686
+SOURCE := $(REPO_ROOT)/projects/teste/main.cpp
+OUTPUT := $(BUILD_DIR)/teste.exe
 
-SRC = main_refatorado_final_v2.c
-OUTPUT = teste_linux.exe
+.PHONY: all clean help
 
-.PHONY: all clean install help
-
-all: $(OUTPUT)
-
-$(OUTPUT): $(SRC)
-	@echo "Compilando para Linux..."
-	$(CC) $(CFLAGS) -DHAVE_GLUT $(SRC) \
-		-L../third_party/glut/lib $(LDFLAGS) \
-		-o $@ 2>&1 | grep -v "^$" || echo "GLUT nao encontrado em Linux (modo compatibilidade)"
+all:
+	@echo "Building i686 Windows executable..."
+	bash "$(REPO_ROOT)/scripts/build-windows-i686.sh" "$(SOURCE)" "$(OUTPUT)"
 
 clean:
-	rm -f *.exe *.o
-
-install: all
-	cp $(OUTPUT) /usr/local/bin/ || echo "Instalacao no sistema requer root"
+	rm -f "$(OUTPUT)"
 
 help:
-	@echo "Comandos: make all, make clean, make install, make help"
-	@echo "Para Windows: use build_windows.sh"
-
+	@echo "Comandos: make all, make clean, make help"
+	@echo "Para Windows CI: use scripts/build-windows-i686.sh"

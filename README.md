@@ -80,21 +80,18 @@ incluídos em `master` (ou `develop` ser definida como padrão).
 Os `.cbp` usam caminhos **relativos** (`../../third_party/glut/...`): o repositório pode
 ser clonado em qualquer pasta.
 
-### Verificação de compilação fora do Windows (opcional)
+### Build cruzado Windows i686
 
-```bash
-sudo apt install gcc-mingw-w64-x86-64   # ou equivalente na sua distro
-x86_64-w64-mingw32-gcc projects/teste/main.cpp \
-  -Ithird_party/glut/include -Lthird_party/glut/lib \
-  -lglut32 -lopengl32 -lglu32 -lwinmm -lgdi32 -o teste.exe
-```
+Use o script único documentado em [Build CI (i686 Windows)](#build-ci-i686-windows).
+O alvo é i686 porque a GLUT versionada contém DLL e import library PE32/i386; um
+compilador x86-64 não é compatível com esses arquivos.
 
 ## Notas
 
 - **GLUT** foi descontinuado pela Khronos, mas a GLUT 3.7 (Windows) ainda é usada em
   ensino. Para projetos novos, considere GLFW ou SDL2 + GLEW.
-- Este repositório **não usa** gerenciadores de build/versão de pacotes (CMake, Make,
-  asdf etc.): o build é 100% via arquivos `.cbp` do Code::Blocks.
+- Os projetos Code::Blocks continuam descritos pelos arquivos `.cbp`; o build CI i686
+  usa o script Bash canônico abaixo para compilar as fontes ativas e validar arquitetura.
 - Os arquivos de código têm encoding Windows-1252/latin-1 (comentários acentuados podem
   aparecer corrompidos em editores UTF-8 — é cosmético). Preserve o encoding ao editar.
 
@@ -103,3 +100,25 @@ x86_64-w64-mingw32-gcc projects/teste/main.cpp \
 O código desenvolvido pelo aluno está sob [MIT](LICENSE). O material em `references/`
 pertence ao professor/instituição e é mantido apenas como referência educacional, sem
 licença de redistribuição.
+
+## Build CI (i686 Windows)
+
+Para build reproducible em CI usando toolchain i686:
+
+```bash
+# Script canônico de build
+bash scripts/build-windows-i686.sh projects/teste/main.cpp build/windows-i686/teste.exe
+bash scripts/build-windows-i686.sh projects/Snowman/mainSnowman.cpp build/windows-i686/Snowman.exe
+```
+
+O workflow GitHub Actions (.github/workflows/windows-i686.yml) compila ambos os projetos
+usando MSYS2 MINGW32 e valida que os binários são PE32/i386.
+
+Ao compilar `projects/teste/main.cpp`, o mesmo script compila e executa
+`tests/bmp24_test.cpp` sem janela gráfica. A suíte testa o decodificador usado pelo
+loader do mapa, incluindo conversão de pixels, orientação das linhas e rejeição de
+arquivos inválidos.
+
+**Nota**: O build CI prova apenas compilação/link e arquitetura, não runtime GUI ou
+correção visual de texturas. A suíte BMP valida bytes e formato; a aparência da
+textura em OpenGL continua não verificada.
